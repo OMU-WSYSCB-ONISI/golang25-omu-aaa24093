@@ -50,10 +50,12 @@
     </form>
     <!--  -------------------------------------- -->
     <h3>BMI</h3>
-	<div>身長：<input type="text" name="height" /></div>
-	<div>体重：<input type="text" name="weight" /></div>
- 	<input type="submit" value="送信" />
-	<input type="reset" value="取消" />
+	<form method="GET" action="bmi">
+		<div>身長：<input type="text" name="height" /></div>
+		<div>体重：<input type="text" name="weight" /></div>
+ 		<input type="submit" value="送信" />
+		<input type="reset" value="取消" />
+</form>
     <!--  -------------------------------------- -->
     <h3>計算（加減乗除）</h3>
 	  <form method="GET" action="cal02">
@@ -61,22 +63,22 @@
       <input type="number" name="y" /> =
 
       <!-- ラジオボタン選択肢 -->
-      <input id="plus" type="radio" name="cal0" value="+" checked />
+      <input id="plus" type="radio" name="cal02" value="+" checked />
       <label for="plus">足す</label>
-      <input id="minus" type="radio" name="cal0" value="-" />
+      <input id="minus" type="radio" name="cal02" value="-" />
       <label for="minus">引く</label>
-      <input id="plus" type="radio" name="cal0" value="×" checked />
+      <input id="plus" type="radio" name="cal02" value="×" checked />
       <label for="plus">かける</label>
-      <input id="minus" type="radio" name="cal0" value="÷" />
+      <input id="minus" type="radio" name="cal02" value="÷" />
       <label for="minus">割る</label>
       <input type="submit" value="送信" />
       <input type="reset" value="取消" />
     <!--  -------------------------------------- -->
     <h3>平均と分布</h3>
-　<form method="GET" action="average">
-  <div>得点データ(カンマ区切り)：<input type="text" name="scores" /></div>
-  <input type="submit" value="送信" />
-  <input type="reset" value="取消" />
+	 <form method="GET" action="average">
+	 <div>得点データ(カンマ区切り)：<input type="text" name="scores" /></div>
+ 	 <input type="submit" value="送信" />
+	 <input type="reset" value="取消" />
 </form>
   </body>
 </html>

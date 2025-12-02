@@ -21,14 +21,13 @@ func main() {
 }
 
 func averagehandler(w http.ResponseWriter, r *http.Request) {
+
 	if err := r.ParseForm(); err != nil {
 		fmt.Println("errorだよ")
 		return
 	}
-
 	scoresStr := r.FormValue("scores")
 	scoreList := strings.Split(scoresStr, ",")
-
 	var totalScore int
 	var count int
 
@@ -39,21 +38,18 @@ func averagehandler(w http.ResponseWriter, r *http.Request) {
 		if trimmedScoreItem == "" {
 			continue
 		}
-
 		score, err := strconv.Atoi(trimmedScoreItem)
+
 		if err != nil {
 			fmt.Fprintf(w, "エラー")
 			continue
 		}
-
 		if score < 0 || score > 100 {
 			fmt.Fprintf(w, "エラー")
 			continue
 		}
-
 		totalScore += score
 		count++
-
 		bucketIndex := score / 10
 		distribution[bucketIndex]++
 	}
@@ -64,17 +60,16 @@ func averagehandler(w http.ResponseWriter, r *http.Request) {
 
 		for i, distCount := range distribution {
 			var rangeLabel string
-
 			if i == 10 {
-				rangeLabel = "100"
+				rangeLabel = "100点の人"
 			} else {
 				start := i * 10
-				end := start + 9
-				rangeLabel = fmt.Sprintf("%2d-%2d", start, end)
+				rangeLabel = fmt.Sprintf("%d点台の人", start)
 			}
-
-			bar := strings.Repeat("*", distCount)
-			fmt.Fprintf(w, "%-7s: %d\t%s\n", rangeLabel, distCount, bar)
+			fmt.Fprintf(w, "%s：%d人", rangeLabel, distCount)
 		}
+
+	} else {
+		fmt.Fprintln(w, "有効なデータがありませんでした。")
 	}
 }

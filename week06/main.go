@@ -39,5 +39,5 @@ func bmihandler(w http.ResponseWriter, r *http.Request) {
 	bmi := weight_kg / (height_m * height_m)
 
 	fmt.Fprint(w, "身長:", height_cm_int, "cm, 体重:", weight_kg_int, "kg\n")
-	fmt.Fprintf(w, "あなたのBMIは **%.2f** です。", bmi)
+	fmt.Fprintf(w, "あなたのBMIは%.2fです。", bmi)
 }

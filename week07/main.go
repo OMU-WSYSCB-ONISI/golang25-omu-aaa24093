@@ -20,12 +20,12 @@ func main() {
 }
 
 func cal02handler(w http.ResponseWriter, r *http.Request) {
-    if err := r.ParseForm(); err != nil {
-        fmt.Println("errorだよ")
-    }
+	if err := r.ParseForm(); err != nil {
+		fmt.Println("errorだよ")
+	}
 	x, _ := strconv.Atoi(r.FormValue("x"))
 	y, _ := strconv.Atoi(r.FormValue("y"))
-		switch r.FormValue("cal1") {
+	switch r.FormValue("cal02") {
 	case "+":
 		fmt.Fprintln(w, x+y)
 	case "-":
@@ -34,10 +34,9 @@ func cal02handler(w http.ResponseWriter, r *http.Request) {
 		fmt.Fprintln(w, x*y)
 	case "÷":
 		if y == 0 {
-            fmt.Fprintln(w, "エラー: 0で割ることはできません。")
-        }
+			fmt.Fprintln(w, "エラー: 0で割ることはできません。")
+		}
 		fmt.Fprintln(w, x/y)
 	}
-
 
 }
